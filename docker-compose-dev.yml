@@ -1,0 +1,12 @@
+services:
+  dbadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+
+    ports:
+      - "8081:80"
+
+  archiver:
+    command: watchfiles "python -m app.main" app

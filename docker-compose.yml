@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ig_archive
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  archiver:
+    build: .
+    depends_on:
+      - db
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    command: >
+      sh -c "alembic upgrade head && python -m app.main"
+
+volumes:
+  pg_data:
