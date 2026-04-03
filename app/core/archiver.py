@@ -110,7 +110,7 @@ class Archiver:
         for reaction in item.reactions.emojis:
             react_stmt = insert(Reaction).values(
                 message_id=item.id,
-                user_id=reaction.sender_id,
+                user_id=str(reaction.sender_id),
                 emoji=reaction.emoji
             ).on_conflict_do_update(
                 index_elements=['message_id', 'user_id'],

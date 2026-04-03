@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import List, Optional
-from sqlalchemy import BigInteger, ForeignKey, Text, DateTime, String
+from sqlalchemy import UniqueConstraint, BigInteger, ForeignKey, Text, DateTime, String
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -45,3 +45,7 @@ class Reaction(Base):
     message_id: Mapped[str] = mapped_column(ForeignKey("messages.id"))
     user_id: Mapped[str] = mapped_column(Text, ForeignKey("users.id"))
     emoji: Mapped[str]
+
+    __table_args__ = (
+        UniqueConstraint('message_id', 'user_id', name='uix_message_user_reaction'),
+    )
